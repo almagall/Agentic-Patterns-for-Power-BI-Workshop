@@ -1,0 +1,38 @@
+table 'Dim Country'
+	lineageTag: 83bb2494-c157-4a5e-afc4-b4a61308c4c1
+
+	column Country
+		dataType: string
+		lineageTag: 5bc4cdcd-7a0e-4f67-85d2-0e735f8ea10d
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd26177a-0aae-42bb-974f-c4cedbd33627
+		summarizeBy: none
+		sourceColumn: Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Country-46f2dd02-9023-4c82-8a19-f072962a8c7e' = m
+		mode: import
+		source =
+				let
+				    Source = #"Initial Load",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Country"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 0, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

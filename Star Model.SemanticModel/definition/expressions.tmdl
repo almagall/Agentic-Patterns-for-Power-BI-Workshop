@@ -1,0 +1,32 @@
+expression 'Initial Load' =
+		let
+		 Source = Excel.Workbook(File.Contents( ExcelFileLocation ), null, true),
+		    financials_Table = Source{[Item="financials",Kind="Table"]}[Data],
+		    #"Added Custom" = Table.AddColumn(financials_Table, "Date Modified", each Date.AddYears( [Date], YearAdder )),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"Segment", "Country", "Product", "Discount Band", "Units Sold", "Manufacturing Price", "Sale Price", "Gross Sales", "Discounts", " Sales", "COGS", "Profit", "Month Number", "Month Name", "Date Modified"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{" Sales", "Sales"}, {"Date Modified", "Date"}}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Segment", type text}, {"Country", type text}, {"Product", type text}, {"Discount Band", type text}, {"Units Sold", type number}, {"Manufacturing Price", Int64.Type}, {"Sale Price", Int64.Type}, {"Gross Sales", type number}, {"Discounts", Int64.Type}, {"Sales", type number}, {"COGS", Int64.Type}, {"Profit", type number}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Date", type date}})
+		in
+		    #"Changed Type"
+	lineageTag: 9993aac0-8d3e-4d30-bd1d-46720feb8941
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+/// A contant number that added to the number of years inside the data model. Should be integer value that is positive. Base year is 2013 to 2014
+expression YearAdder = 8 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 764570c1-ba6a-4b41-bef7-9715786006cb
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+/// Sample File for Excel Document. Shipped with standard Power BI desktop application.
+expression ExcelFileLocation = "C:\Program Files\Microsoft Power BI Desktop\bin\SampleData\Financial Sample.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6dc4671b-ec1f-41c2-a1b9-8e2f4f6a465c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

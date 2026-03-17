@@ -1,0 +1,38 @@
+table 'Dim Segement'
+	lineageTag: 01edc779-da87-4433-a810-ee394cd2e3c8
+
+	column Segment
+		dataType: string
+		lineageTag: c59c025f-5e5f-420e-aeb6-8f3ca44d762e
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf666632-7263-4428-baf6-cb680c385c5f
+		summarizeBy: none
+		sourceColumn: Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Segement-db59670b-851c-4660-b012-f7c811762f99' = m
+		mode: import
+		source =
+				let
+				    Source = #"Initial Load",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Segment"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 0, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

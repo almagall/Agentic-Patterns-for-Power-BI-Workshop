@@ -1,0 +1,38 @@
+table 'Dim Discount Band'
+	lineageTag: b8adf040-5fab-489b-9aa4-2098ea6c54b5
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 92ac44b0-7b7d-438e-bbf1-304556542d5d
+		summarizeBy: none
+		sourceColumn: Discount Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c06dc762-3ee7-4f59-8e81-e4a1fc7c72dc
+		summarizeBy: none
+		sourceColumn: Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Discount Band-38202ceb-de91-4344-936a-772a24135107' = m
+		mode: import
+		source =
+				let
+				    Source = #"Initial Load",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Discount Band"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 0, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

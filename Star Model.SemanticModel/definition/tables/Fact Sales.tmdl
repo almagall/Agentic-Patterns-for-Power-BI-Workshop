@@ -1,0 +1,214 @@
+table 'Fact Sales'
+	lineageTag: 9fe948c9-a94d-4002-a947-51b8dfbe0e90
+
+	/// This measure is the sum of column 'Fact Sales'[Discounts]
+	measure 'Sum of Discounts' = SUM('Fact Sales'[Discounts])
+		formatString: 0.00
+		lineageTag: 50a3eb67-2eaf-4ab8-aa6f-788b71da3c5e
+
+	/// This measure is the sum of column 'Fact Sales'[Gross Sales]
+	measure 'Sum of Gross Sales' = SUM('Fact Sales'[Gross Sales])
+		formatString: 0.00
+		lineageTag: 61e459fb-57b5-4280-9166-426943f7d201
+
+	/// This measure is the sum of column 'Fact Sales'[Manufacturing Price]
+	measure 'Sum of Manufacturing Price' = SUM('Fact Sales'[Manufacturing Price])
+		formatString: 0.00
+		lineageTag: eaee7c96-479b-4f0d-9a5f-c33835b28150
+
+	/// This measure is the sum of column 'Fact Sales'[Profit]
+	measure 'Sum of Profit' = SUM('Fact Sales'[Profit])
+		formatString: 0.00
+		lineageTag: fc3979f5-90a6-42c6-b4fe-931e4ec1417d
+
+	/// This measure is the sum of column 'Fact Sales'[Sale Price]
+	measure 'Sum of Sale Price' = SUM('Fact Sales'[Sale Price])
+		formatString: 0.00
+		lineageTag: 21c3c575-c604-48c9-ab9b-2a6104d7d42c
+
+	/// This measure is the sum of column 'Fact Sales'[Sales]
+	measure 'Sum of Sales' = SUM('Fact Sales'[Sales])
+		formatString: #,0
+		lineageTag: 4cb59777-825f-460a-a899-9b8238eb9ce4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// This measure is the sum of column 'Fact Sales'[Units Sold]
+	measure 'Sum of Units Sold' = SUM('Fact Sales'[Units Sold])
+		formatString: 0.00
+		lineageTag: 70644f32-9fe1-404a-bf4d-0f5a086dde04
+
+	/// This measure is the sum of column 'Fact Sales'[COGS]
+	measure 'Sum of COGS' = SUM ( 'Fact Sales'[COGS] )
+		formatString: 0.00
+		lineageTag: 753c09b1-e6b3-42c9-8ea4-0578cf1e0f9c
+
+	column 'Units Sold'
+		dataType: double
+		isHidden
+		lineageTag: 5caee3ca-7616-437d-b8b4-027a5c2cd7e8
+		summarizeBy: none
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Manufacturing Price'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fabd216b-924f-4e64-be7c-91280284869d
+		summarizeBy: none
+		sourceColumn: Manufacturing Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Price'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15e0fc45-6d7a-4bb6-9f3c-ec66d6885f03
+		summarizeBy: none
+		sourceColumn: Sale Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		isHidden
+		lineageTag: 454b1359-6854-4520-a5e2-0265c76d6675
+		summarizeBy: none
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discounts
+		dataType: int64
+		isHidden
+		lineageTag: 9649dcd7-6ac4-40e6-9237-46df70da3c60
+		summarizeBy: none
+		sourceColumn: Discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGS
+		dataType: int64
+		isHidden
+		lineageTag: 28f329c3-2f58-4527-941c-7bcf2bf8ea85
+		summarizeBy: none
+		sourceColumn: COGS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		isHidden
+		lineageTag: 14322902-7f6a-470f-933b-c33f476306b2
+		summarizeBy: none
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dim Segement.Index'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 234d14e4-e38c-4212-8bf0-39d975718723
+		summarizeBy: none
+		sourceColumn: Dim Segement.Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dim Country.Index'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54cafbe8-aa0e-406e-9651-81f9de9f1ce6
+		summarizeBy: none
+		sourceColumn: Dim Country.Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Dim Product.Index'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d037fce9-2aa0-412b-ab1a-68259da11bce
+		summarizeBy: none
+		sourceColumn: Dim Product.Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Dim Discount Band.Index'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c70c0559-48fe-4a55-9058-6c60427f99d7
+		summarizeBy: none
+		sourceColumn: Dim Discount Band.Index
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b9bbfd7e-e8e2-4ee5-913d-5304238b5dea
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sales
+		dataType: double
+		isHidden
+		lineageTag: 64748fc3-8f4a-4ef3-ac57-8ce7ab844316
+		summarizeBy: none
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Sales-b5552d29-cbe7-45f3-b210-1e73d87579b0' = m
+		mode: import
+		source =
+				let
+				    Source = #"Initial Load",
+				    #"Merged Queries" = Table.NestedJoin(Source, {"Segment"}, #"Dim Segement", {"Segment"}, "Dim Segement", JoinKind.LeftOuter),
+				    #"Expanded Dim Segement" = Table.ExpandTableColumn(#"Merged Queries", "Dim Segement", {"Index"}, {"Dim Segement.Index"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded Dim Segement", {"Country"}, #"Dim Country", {"Country"}, "Dim Country", JoinKind.LeftOuter),
+				    #"Expanded Dim Country" = Table.ExpandTableColumn(#"Merged Queries1", "Dim Country", {"Index"}, {"Dim Country.Index"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded Dim Country", {"Product"}, #"Dim Product", {"Product"}, "Dim Product", JoinKind.LeftOuter),
+				    #"Expanded Dim Product" = Table.ExpandTableColumn(#"Merged Queries2", "Dim Product", {"Index"}, {"Dim Product.Index"}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Expanded Dim Product", {"Discount Band"}, #"Dim Discount Band", {"Discount Band"}, "Dim Discount Band", JoinKind.LeftOuter),
+				    #"Expanded Dim Discount Band" = Table.ExpandTableColumn(#"Merged Queries3", "Dim Discount Band", {"Index"}, {"Dim Discount Band.Index"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Expanded Dim Discount Band",{"Units Sold", "Manufacturing Price", "Sale Price", "Gross Sales", "Discounts", "Sales", "COGS", "Profit", "Dim Segement.Index", "Dim Country.Index", "Dim Product.Index", "Dim Discount Band.Index","Date"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

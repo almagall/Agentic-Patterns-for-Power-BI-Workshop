@@ -1,0 +1,20 @@
+relationship 009a6377-94af-4faf-9325-b512f7476eee
+	fromColumn: 'Fact Sales'.Date
+	toColumn: 'Dim Date'.Date
+
+relationship b3e9b8de-12a1-4281-9bf7-9f9d99ec0e59
+	fromColumn: 'Fact Sales'.'Dim Discount Band.Index'
+	toColumn: 'Dim Discount Band'.Index
+
+relationship 09b4bafb-17ee-4d73-8bde-7350fdaec940
+	fromColumn: 'Fact Sales'.'Dim Country.Index'
+	toColumn: 'Dim Country'.Index
+
+relationship 445adfa2-9160-4814-b5ca-371d62b94e16
+	fromColumn: 'Fact Sales'.'Dim Product.Index'
+	toColumn: 'Dim Product'.Index
+
+relationship bb4535ef-9178-4ab6-b9fd-e5f18e35bc69
+	fromColumn: 'Fact Sales'.'Dim Segement.Index'
+	toColumn: 'Dim Segement'.Index
+
